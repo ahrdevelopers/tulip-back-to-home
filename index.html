@@ -1,0 +1,90 @@
+<!-- 1762250712556 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="./patch/_cloner-v3-31.js"></script>
+<script src="./patch/_cloner-monitor-v1-1.js?/gamemonetize=dressupgames/tulip-back-to-home/"></script>
+<script src="./patch/gamemonetize/_cloner.js"></script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
+    <title>Tulip Back To Home</title>
+    <script type="text/javascript" src="vendor/phaser.min.js"></script>
+    <script>
+        var soundcheck = false
+        window.SDK_OPTIONS = {
+            gameId: "98qfyoceheav2b1nqooqzkxlorh7u784",
+            onEvent: function(a) {
+                switch (a.name) {
+                    case "SDK_GAME_PAUSE":
+                        game.paused = true;
+                        if (!isMuted) {
+                            soundcheck = true
+                            music.pause()
+                            soundmute.frame = 1;
+                        }
+                        break;
+                    case "SDK_GAME_START":
+                        game.paused = false;
+                        if (!isMuted) {
+                            music.resume()
+                            soundmute.frame = 0;
+                        } else {
+                            music.pause()
+                            soundmute.frame = 1;
+                        }
+                        break;
+                    case "SDK_READY":
+                        // when sdk is ready
+                        break;
+                }
+            }
+        };
+        (function(a, b, c) {
+            var d = a.getElementsByTagName(b)[0];
+            a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+        })(document, "script", "gamemonetize-sdk");
+
+    </script>
+    <script src="plugins/phaser-capture.js"></script>
+    <script src="plugins/canvasimagesaver.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #theGame {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            overflow: hidden;
+        }
+
+    </style>
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <div class="theGame">
+        <script src="states/game.js"></script>
+        <script src="app.js"></script>
+    </div>
+
+<script>
+(function (a, b, c) {
+   var d = a.getElementsByTagName(b)[0];
+   a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "./patch/gamemonetize/sdk_preload.js?https://api.gamemonetize.com/sdk_preload.js?v=" + Date.now(), d.parentNode.insertBefore(a, d))
+})(document, "script", "gamemonetize-mobile-api"); 
+</script>
+<script>
+(function (a, b, c) {
+   var d = a.getElementsByTagName(b)[0];
+   a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "./patch/gamemonetize/sdk_preload.js?https://api.gamemonetize.com/sdk_preload.js?v=" + Date.now(), d.parentNode.insertBefore(a, d))
+})(document, "script", "gamemonetize-preload-api");
+</script>
+
+
+</body>
+
+</html>
